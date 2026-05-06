@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italiano – Nauč se italsky</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #58cc02;
+  --green-dark: #46a302;
+  --green-light: #d7ffb8;
+  --blue: #1cb0f6;
+  --blue-dark: #0a91d1;
+  --red: #ff4b4b;
+  --red-light: #ffdfe0;
+  --yellow: #ffc800;
+  --yellow-light: #fff3cc;
+  --orange: #ff9600;
+  --purple: #ce82ff;
+  --gray: #e5e5e5;
+  --gray2: #afafaf;
+  --gray3: #777;
+  --text: #3c3c3c;
+  --white: #ffffff;
+  --bg: #f7f7f7;
+  --card: #ffffff;
+  --border: #e5e5e5;
+  --shadow: 0 4px 0 rgba(0,0,0,0.12);
+  --radius: 16px;
+  --radius-sm: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── SCREENS ─── */
+.screen { display: none; width: 100%; max-width: 520px; min-height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ─── HOME SCREEN ─── */
+#home {
+  background: var(--white);
+  padding: 0;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.home-top {
+  background: linear-gradient(180deg, #58cc02 0%, #46a302 100%);
+  padding: 40px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.home-top::before {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: 50%;
+  transform: translateX(-50%);
+  width: 120%; height: 60px;
+  background: var(--white);
+  border-radius: 50%;
+}
+
+.owl { font-size: 72px; display: block; margin-bottom: 8px; animation: owlbob 2s ease-in-out infinite; }
+@keyframes owlbob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.home-top h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.15);
+  margin-bottom: 6px;
+}
+.home-top p { color: rgba(255,255,255,0.9); font-size: 1rem; font-weight: 600; }
+
+.home-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 24px 0;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: 2px solid var(--border);
+}
+.stat-pill .stat-icon { font-size: 1.2rem; }
+.stat-pill.streak { color: var(--orange); border-color: var(--orange); background: #fff5e6; }
+.stat-pill.xp { color: var(--purple); border-color: var(--purple); background: #f8f0ff; }
+.stat-pill.hearts { color: var(--red); border-color: var(--red); background: var(--red-light); }
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray2);
+  padding: 24px 24px 12px;
+}
+
+.lessons-path {
+  padding: 0 24px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.lesson-node {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.lesson-btn {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.1s;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+}
+.lesson-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,0.2); }
+
+.lesson-btn.available { background: var(--green); }
+.lesson-btn.available:hover { background: #5ed902; }
+.lesson-btn.locked { background: var(--gray); cursor: default; }
+.lesson-btn.locked:active { transform: none; box-shadow: 0 6px 0 rgba(0,0,0,0.2); }
+.lesson-btn.done { background: var(--green); opacity: 0.7; }
+
+.lesson-crown {
+  position: absolute;
+  top: -10px; left: 50%; transform: translateX(-50%);
+  font-size: 1rem;
+}
+
+.lesson-label {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--gray3);
+}
+
+.lesson-connector {
+  width: 4px; height: 32px;
+  background: var(--border);
+  margin: 0 auto;
+}
+.lesson-connector.done { background: var(--green); opacity: 0.5; }
+
+/* zigzag offset */
+.lesson-node:nth-child(4n+1) { margin-left: 60px; }
+.lesson-node:nth-child(4n+3) { margin-right: 60px; }
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 520px;
+  background: white;
+  border-top: 2px solid var(--border);
+  display: flex;
+  z-index: 100;
+}
+.nav-btn {
+  flex: 1;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--gray2);
+  font-family: 'Nunito', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.15s;
+}
+.nav-btn .nav-icon { font-size: 1.5rem; }
+.nav-btn.active { color: var(--blue); }
+
+/* ─── LESSON INTRO ─── */
+#lesson-intro {
+  padding: 40px 24px;
+  justify-content: center;
+  align-items: center;
+  background: white;
+}
+.intro-emoji { font-size: 80px; margin-bottom: 20px; text-align: center; }
+.intro-title { font-size: 1.8rem; font-weight: 900; text-align: center; margin-bottom: 8px; }
+.intro-sub { font-size: 1rem; color: var(--gray3); text-align: center; margin-bottom: 10px; font-weight: 600; }
+.intro-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px 0 32px;
+}
+.intro-word {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.btn-primary {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--green-dark);
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.1s;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.btn-primary:hover { background: #5ed902; }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
+.btn-primary:disabled { background: var(--gray); box-shadow: 0 4px 0 #c5c5c5; cursor: default; color: var(--gray2); transform: none; }
+
+/* ─── EXERCISE SCREEN ─── */
+#exercise {
+  background: white;
+  padding: 0;
+}
+
+.ex-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--bg);
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: var(--gray2);
+  padding: 4px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.btn-close:hover { color: var(--text); }
+
+.ex-progress-wrap {
+  flex: 1;
+  height: 16px;
+  background: var(--bg);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.ex-progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 100px;
+  transition: width 0.4s cubic-bezier(.4,2,.6,1);
+}
+
+.ex-hearts { font-size: 1rem; font-weight: 800; color: var(--red); display: flex; align-items: center; gap: 3px; }
+/* speak exercise */
+.speak-btn {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: none;
+  background: var(--blue);
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--blue-dark);
+  transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+.speak-btn:hover { background: #2bbef8; }
+.speak-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--blue-dark); }
+.speak-btn.recording { background: var(--red); box-shadow: 0 6px 0 #cc0000; animation: pulse 1s ease-in-out infinite; }
+.speak-btn.done-rec { background: var(--green); box-shadow: 0 6px 0 var(--green-dark); }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+.speak-listen-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 2px solid var(--border);
+  border-radius: 50px; padding: 10px 20px;
+  font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 0.95rem;
+  cursor: pointer; margin: 0 auto 20px; color: var(--text);
+  transition: all 0.15s;
+}
+.speak-listen-btn:hover { border-color: var(--blue); color: var(--blue); background: #e8f8ff; }
+.speak-status { font-size: 0.9rem; font-weight: 700; color: var(--gray2); text-align: center; margin-bottom: 8px; min-height: 22px; }
+.speak-recognized { font-size: 1.1rem; font-weight: 800; color: var(--text); text-align: center; margin-bottom: 12px; min-height: 28px; background: var(--bg); border-radius: 10px; padding: 8px 16px; }
+
+.ex-body {
+  flex: 1;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ex-type-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.ex-question {
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.ex-emoji { font-size: 3.5rem; margin: 8px 0 16px; display: block; }
+
+.ex-hint {
+  font-size: 0.9rem;
+  color: var(--gray2);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* MC options */
+.mc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mc-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  background: white;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.12s;
+  box-shadow: 0 2px 0 var(--border);
+  text-align: left;
+}
+.mc-option:hover:not(:disabled) { border-color: var(--blue); background: #e8f8ff; box-shadow: 0 2px 0 var(--blue); }
+.mc-option.selected { border-color: var(--blue); background: #e8f8ff; box-shadow: 0 2px 0 var(--blue); }
+.mc-option.correct { border-color: var(--green); background: var(--green-light); box-shadow: 0 2px 0 var(--green-dark); color: var(--green-dark); }
+.mc-option.wrong { border-color: var(--red); background: var(--red-light); box-shadow: 0 2px 0 #cc0000; color: var(--red); }
+.mc-option:disabled { cursor: default; }
+
+.mc-opt-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+/* Word bank */
+.word-bank-area {
+  min-height: 56px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-content: flex-start;
+}
+
+.word-chip {
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.1s;
+  box-shadow: 0 2px 0 #ccc;
+  color: var(--text);
+}
+.word-chip:hover { border-color: var(--blue); background: #f0f8ff; }
+.word-chip.in-answer { background: var(--blue); color: white; border-color: var(--blue-dark); box-shadow: 0 2px 0 var(--blue-dark); }
+.word-chip.correct { background: var(--green); color: white; border-color: var(--green-dark); box-shadow: 0 2px 0 var(--green-dark); }
+.word-chip.wrong { background: var(--red); color: white; border-color: #cc0000; box-shadow: 0 2px 0 #cc0000; }
+.word-chip:disabled { cursor: default; }
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* Type input */
+.type-input {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  outline: none;
+  transition: border-color 0.15s;
+  margin-bottom: 16px;
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--border);
+}
+.type-input:focus { border-color: var(--blue); box-shadow: 0 2px 0 var(--blue); }
+.type-input.correct { border-color: var(--green); box-shadow: 0 2px 0 var(--green-dark); background: var(--green-light); }
+.type-input.wrong { border-color: var(--red); box-shadow: 0 2px 0 #cc0000; background: var(--red-light); }
+
+/* ─── FEEDBACK BAR ─── */
+.ex-footer {
+  padding: 16px 20px;
+  border-top: 2px solid var(--bg);
+}
+
+.feedback-panel {
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: none;
+}
+.feedback-panel.correct { background: var(--green-light); border: 2px solid var(--green); }
+.feedback-panel.wrong { background: var(--red-light); border: 2px solid var(--red); }
+.feedback-panel.show { display: block; }
+
+.fb-title {
+  font-size: 1rem;
+  font-weight: 900;
+  margin-bottom: 2px;
+}
+.feedback-panel.correct .fb-title { color: var(--green-dark); }
+.feedback-panel.wrong .fb-title { color: var(--red); }
+.fb-answer { font-size: 0.9rem; font-weight: 700; color: var(--gray3); }
+
+.btn-check {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--green-dark);
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.1s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.btn-check:hover { background: #5ed902; }
+.btn-check:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
+.btn-check:disabled { background: var(--gray); box-shadow: 0 4px 0 #c5c5c5; cursor: default; color: var(--gray2); transform: none; }
+.btn-check.continue-btn { background: var(--blue); box-shadow: 0 4px 0 var(--blue-dark); }
+.btn-check.continue-btn:hover { background: #2bbef8; }
+.btn-check.continue-btn:active { box-shadow: 0 1px 0 var(--blue-dark); }
+
+/* ─── COMPLETE SCREEN ─── */
+#complete {
+  background: white;
+  padding: 40px 24px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.confetti-area { font-size: 3rem; margin-bottom: 12px; animation: pop 0.5s ease; }
+@keyframes pop { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+
+.complete-title { font-size: 2rem; font-weight: 900; color: var(--green); margin-bottom: 4px; }
+.complete-sub { font-size: 1rem; color: var(--gray3); font-weight: 600; margin-bottom: 32px; }
+
+.complete-stats {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.c-stat {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 16px 22px;
+  border: 2px solid var(--border);
+  min-width: 100px;
+}
+.c-stat .c-num { font-size: 1.8rem; font-weight: 900; }
+.c-stat .c-lbl { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gray2); }
+.c-stat.xp .c-num { color: var(--purple); }
+.c-stat.acc .c-num { color: var(--green); }
+.c-stat.streak .c-num { color: var(--orange); }
+
+/* ─── DUOLINGO MASCOT BUBBLE ─── */
+.mascot-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.mascot { font-size: 3rem; }
+.speech-bubble {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  border-bottom-left-radius: 4px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+  position: relative;
+}
+
+/* ─── SHAKE ANIMATION ─── */
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+.shake { animation: shake 0.4s ease; }
+
+/* ─── CORRECT BOUNCE ─── */
+@keyframes correctBounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.correct-bounce { animation: correctBounce 0.3s ease; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 400px) {
+  .ex-question { font-size: 1.25rem; }
+  .home-top h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HOME SCREEN ══════════ -->
+<div id="home" class="screen active">
+  <div class="home-top">
+    <span class="owl">🦉</span>
+    <h1>Impara l'italiano!</h1>
+    <p>Nauč se italsky — krok za krokem</p>
+  </div>
+
+  <div class="home-stats">
+    <div class="stat-pill streak"><span class="stat-icon">🔥</span><span id="streak-count">0</span> dní</div>
+    <div class="stat-pill xp"><span class="stat-icon">⚡</span><span id="xp-count">0</span> XP</div>
+    <div class="stat-pill hearts"><span class="stat-icon">❤️</span>∞</div>
+  </div>
+
+  <div class="section-title">Lekce italštiny</div>
+
+  <div class="lessons-path" id="lessons-path"></div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active"><span class="nav-icon">🏠</span>Učení</button>
+    <button class="nav-btn"><span class="nav-icon">👤</span>Profil</button>
+  </div>
+</div>
+
+<!-- ══════════ LESSON INTRO ══════════ -->
+<div id="lesson-intro" class="screen">
+  <div class="mascot-row">
+    <span class="mascot">🦉</span>
+    <div class="speech-bubble" id="intro-bubble">Ciao! Dnes se naučíme nová italská slova!</div>
+  </div>
+  <div class="intro-emoji" id="intro-emoji">🍕</div>
+  <div class="intro-title" id="intro-title">Lekce 1</div>
+  <div class="intro-sub" id="intro-sub">15 cvičení • ~5 minut</div>
+  <div class="intro-words" id="intro-words"></div>
+  <button class="btn-primary" onclick="startLesson()">ZAČÍT</button>
+</div>
+
+<!-- ══════════ EXERCISE SCREEN ══════════ -->
+<div id="exercise" class="screen">
+  <div class="ex-header">
+    <button class="btn-close" onclick="confirmClose()">✕</button>
+    <div class="ex-progress-wrap">
+      <div class="ex-progress-fill" id="ex-progress" style="width:0%"></div>
+    </div>
+    <div class="ex-hearts">❤️ ∞</div>
+  </div>
+
+  <div class="ex-body" id="ex-body">
+    <!-- injected by JS -->
+  </div>
+
+  <div class="ex-footer">
+    <div class="feedback-panel" id="feedback-panel">
+      <div class="fb-title" id="fb-title"></div>
+      <div class="fb-answer" id="fb-answer"></div>
+    </div>
+    <button class="btn-check" id="btn-check" disabled onclick="handleCheck()">ZKONTROLOVAT</button>
+  </div>
+</div>
+
+<!-- ══════════ COMPLETE SCREEN ══════════ -->
+<div id="complete" class="screen">
+  <div class="confetti-area" id="complete-confetti">🎉</div>
+  <div class="complete-title">Lekce splněna!</div>
+  <div class="complete-sub" id="complete-sub">Skvělá práce! Pokračuj dál!</div>
+  <div class="complete-stats">
+    <div class="c-stat xp"><div class="c-num" id="c-xp">+10</div><div class="c-lbl">XP</div></div>
+    <div class="c-stat acc"><div class="c-num" id="c-acc">100%</div><div class="c-lbl">Přesnost</div></div>
+    <div class="c-stat streak"><div class="c-num" id="c-streak">1</div><div class="c-lbl">Den streak</div></div>
+  </div>
+  <button class="btn-primary" onclick="goHome()" style="margin-bottom:12px">POKRAČOVAT</button>
+</div>
+
+<!-- QUIT MODAL -->
+<div id="quit-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center;padding:24px;">
+  <div style="background:white;border-radius:20px;padding:32px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div style="font-size:3rem;margin-bottom:12px;">😢</div>
+    <div style="font-size:1.3rem;font-weight:900;margin-bottom:8px;color:#3c3c3c;">Opustit lekci?</div>
+    <div style="font-size:0.95rem;color:#777;font-weight:600;margin-bottom:24px;">Ztratíš veškerý postup v této lekci.</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button onclick="document.getElementById('quit-modal').style.display='none'; goHome();"
+        style="background:#ff4b4b;color:white;border:none;border-radius:14px;padding:14px;font-size:1rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 0 #cc0000;letter-spacing:0.5px;">
+        UKONČIT LEKCI
+      </button>
+      <button onclick="document.getElementById('quit-modal').style.display='none';"
+        style="background:#e5e5e5;color:#777;border:none;border-radius:14px;padding:14px;font-size:1rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 0 #c5c5c5;letter-spacing:0.5px;">
+        POKRAČOVAT V LEKCI
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const LESSONS = [
+  {
+    id:0, title:"Pozdravy", emoji:"👋", color:"#58cc02",
+    bubble:"Ciao! Naučíme se základní italské pozdravy!",
+    words:[
+      {it:"ciao",       cs:"ahoj",        e:"👋"},
+      {it:"buongiorno", cs:"dobré ráno",   e:"☀️"},
+      {it:"grazie",     cs:"díky",         e:"🙏"},
+      {it:"prego",      cs:"prosím",       e:"😊"},
+      {it:"arrivederci",cs:"na shledanou", e:"🚶"},
+      {it:"sì",         cs:"ano",          e:"✅"},
+      {it:"no",         cs:"ne",           e:"❌"},
+    ]
+  },
+  {
+    id:1, title:"Čísla", emoji:"🔢", color:"#1cb0f6",
+    bubble:"I numeri! Italská čísla jsou základ!",
+    words:[
+      {it:"uno",    cs:"jedna",  e:"1️⃣"},
+      {it:"due",    cs:"dvě",    e:"2️⃣"},
+      {it:"tre",    cs:"tři",    e:"3️⃣"},
+      {it:"quattro",cs:"čtyři",  e:"4️⃣"},
+      {it:"cinque", cs:"pět",    e:"5️⃣"},
+      {it:"dieci",  cs:"deset",  e:"🔟"},
+      {it:"cento",  cs:"sto",    e:"💯"},
+    ]
+  },
+  {
+    id:2, title:"Jídlo", emoji:"🍕", color:"#ff9600",
+    bubble:"Il cibo! Italská kuchyně je nejlepší!",
+    words:[
+      {it:"pizza",   cs:"pizza",   e:"🍕"},
+      {it:"pasta",   cs:"těstoviny",e:"🍝"},
+      {it:"pane",    cs:"chléb",   e:"🍞"},
+      {it:"acqua",   cs:"voda",    e:"💧"},
+      {it:"vino",    cs:"víno",    e:"🍷"},
+      {it:"caffè",   cs:"káva",    e:"☕"},
+      {it:"gelato",  cs:"zmrzlina",e:"🍦"},
+    ]
+  },
+  {
+    id:3, title:"Rodina", emoji:"👨‍👩‍👧", color:"#ce82ff",
+    bubble:"La famiglia! Rodina je v Itálii velmi důležitá!",
+    words:[
+      {it:"madre",   cs:"matka",  e:"👩"},
+      {it:"padre",   cs:"otec",   e:"👨"},
+      {it:"figlio",  cs:"syn",    e:"👦"},
+      {it:"figlia",  cs:"dcera",  e:"👧"},
+      {it:"fratello",cs:"bratr",  e:"🧒"},
+      {it:"sorella", cs:"sestra", e:"👧"},
+      {it:"nonno",   cs:"dědeček",e:"👴"},
+    ]
+  },
+  {
+    id:4, title:"Barvy", emoji:"🎨", color:"#ff4b4b",
+    bubble:"I colori! Naučíme se italské barvy!",
+    words:[
+      {it:"rosso",  cs:"červená",  e:"🔴"},
+      {it:"blu",    cs:"modrá",    e:"🔵"},
+      {it:"verde",  cs:"zelená",   e:"🟢"},
+      {it:"giallo", cs:"žlutá",    e:"🟡"},
+      {it:"bianco", cs:"bílá",     e:"⚪"},
+      {it:"nero",   cs:"černá",    e:"⚫"},
+      {it:"rosa",   cs:"růžová",   e:"🌸"},
+    ]
+  },
+  {
+    id:5, title:"Zvířata", emoji:"🐱", color:"#58cc02",
+    bubble:"Gli animali! Italská zvířata!",
+    words:[
+      {it:"cane",    cs:"pes",      e:"🐶"},
+      {it:"gatto",   cs:"kočka",    e:"🐱"},
+      {it:"cavallo", cs:"kůň",      e:"🐴"},
+      {it:"uccello", cs:"pták",     e:"🐦"},
+      {it:"pesce",   cs:"ryba",     e:"🐟"},
+      {it:"mucca",   cs:"kráva",    e:"🐄"},
+      {it:"leone",   cs:"lev",      e:"🦁"},
+    ]
+  },
+  {
+    id:6, title:"Města", emoji:"🏙️", color:"#1cb0f6",
+    bubble:"Le città! Italská města jsou nádherná!",
+    words:[
+      {it:"Roma",    cs:"Řím",      e:"🏛️"},
+      {it:"Milano",  cs:"Milán",    e:"🏙️"},
+      {it:"Venezia", cs:"Benátky",  e:"🚣"},
+      {it:"Firenze", cs:"Florencie",e:"🎨"},
+      {it:"Napoli",  cs:"Neapol",   e:"🌋"},
+      {it:"casa",    cs:"dům",      e:"🏠"},
+      {it:"strada",  cs:"ulice",    e:"🛣️"},
+    ]
+  },
+  {
+    id:7, title:"Příroda", emoji:"🌿", color:"#46a302",
+    bubble:"La natura! Italská příroda a krajina!",
+    words:[
+      {it:"mare",     cs:"moře",    e:"🌊"},
+      {it:"montagna", cs:"hora",    e:"⛰️"},
+      {it:"sole",     cs:"slunce",  e:"☀️"},
+      {it:"luna",     cs:"měsíc",   e:"🌙"},
+      {it:"albero",   cs:"strom",   e:"🌳"},
+      {it:"fiore",    cs:"květ",    e:"🌸"},
+      {it:"cielo",    cs:"nebe",    e:"🌤️"},
+    ]
+  },
+];
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let state = {
+  xp: 0,
+  streak: 0,
+  hearts: 5,
+  completed: [], // lesson indices done
+  currentLesson: null,
+};
+
+let ex = {
+  queue: [],       // exercise objects
+  index: 0,
+  hearts: 5,
+  correctCount: 0,
+  totalCount: 0,
+  wrongSet: [],   // indices to repeat
+  selected: null,
+  answered: false,
+  answerWords: [], // for word bank
+  bankWords: [],
+};
+
+// Load from storage (localStorage may be blocked in iframes)
+function saveState() {
+  try { localStorage.setItem('italiano_state', JSON.stringify(state)); } catch(e){}
+}
+try {
+  const saved = localStorage.getItem('italiano_state');
+  if (saved) state = { ...state, ...JSON.parse(saved) };
+} catch(e){}
+
+// ══════════════════════════════════════════
+// SCREENS
+// ══════════════════════════════════════════
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════
+function renderHome() {
+  document.getElementById('streak-count').textContent = state.streak;
+  document.getElementById('xp-count').textContent = state.xp;
+  document.getElementById('hearts-count').textContent = state.hearts;
+
+  const path = document.getElementById('lessons-path');
+  path.innerHTML = '';
+
+  LESSONS.forEach((lesson, i) => {
+    const done = state.completed.includes(i);
+    const available = i === 0 || state.completed.includes(i - 1);
+
+    // Connector
+    if (i > 0) {
+      const conn = document.createElement('div');
+      conn.className = 'lesson-connector' + (done ? ' done' : '');
+      path.appendChild(conn);
+    }
+
+    const node = document.createElement('div');
+    node.className = 'lesson-node';
+
+    const btn = document.createElement('button');
+    btn.className = 'lesson-btn ' + (done ? 'done' : available ? 'available' : 'locked');
+    btn.innerHTML = (done ? '<span class="lesson-crown">👑</span>' : '') + lesson.emoji;
+    btn.title = lesson.title;
+
+    if (available || done) {
+      btn.onclick = () => openLesson(i);
+    }
+
+    const lbl = document.createElement('div');
+    lbl.className = 'lesson-label';
+    lbl.textContent = lesson.title;
+
+    node.appendChild(btn);
+    node.appendChild(lbl);
+    path.appendChild(node);
+  });
+}
+
+// ══════════════════════════════════════════
+// LESSON INTRO
+// ══════════════════════════════════════════
+function openLesson(idx) {
+  state.currentLesson = idx;
+  const lesson = LESSONS[idx];
+
+  document.getElementById('intro-bubble').textContent = lesson.bubble;
+  document.getElementById('intro-emoji').textContent = lesson.emoji;
+  document.getElementById('intro-title').textContent = lesson.title;
+  document.getElementById('intro-sub').textContent = `${lesson.words.length * 2} cvičení · ~${Math.ceil(lesson.words.length * 2 / 3)} minut`;
+
+  const wordsEl = document.getElementById('intro-words');
+  if (wordsEl) {
+    wordsEl.innerHTML = '';
+    lesson.words.forEach(w => {
+      const chip = document.createElement('div');
+      chip.className = 'intro-word';
+      chip.textContent = `${w.e} ${w.it} — ${w.cs}`;
+      wordsEl.appendChild(chip);
+    });
+  }
+
+  show('lesson-intro');
+}
+
+// ══════════════════════════════════════════
+// BUILD EXERCISES
+// ══════════════════════════════════════════
+function buildExercises(lesson) {
+  const words = lesson.words;
+  const exs = [];
+
+  // Round 1: match IT → CS (multiple choice)
+  words.forEach(w => {
+    exs.push({ type:'mc_it_cs', word: w });
+  });
+
+  // Round 2: match CS → IT (multiple choice)
+  words.forEach(w => {
+    exs.push({ type:'mc_cs_it', word: w });
+  });
+
+  // Round 3: word bank (arrange czech → italian)
+  words.slice(0, 4).forEach(w => {
+    exs.push({ type:'wordbank', word: w });
+  });
+
+  // Round 4: type it (cs → it)
+  words.slice(0, 3).forEach(w => {
+    exs.push({ type:'type', word: w });
+  });
+
+  // Round 5: speak it (listen then repeat)
+  words.slice(0, 4).forEach(w => {
+    exs.push({ type:'speak', word: w });
+  });
+
+  return shuffle(exs);
+}
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function getDistractors(word, lesson, field, count=3) {
+  const others = lesson.words.filter(w => w !== word);
+  return shuffle(others).slice(0, count).map(w => w[field]);
+}
+
+// ══════════════════════════════════════════
+// START LESSON
+// ══════════════════════════════════════════
+function startLesson() {
+  const lesson = LESSONS[state.currentLesson];
+  const queue = buildExercises(lesson);
+
+  ex.queue = queue;
+  ex.index = 0;
+  ex.hearts = state.hearts;
+  ex.correctCount = 0;
+  ex.totalCount = 0;
+
+  show('exercise');
+  renderExercise();
+}
+
+// ══════════════════════════════════════════
+// RENDER EXERCISE
+// ══════════════════════════════════════════
+function renderExercise() {
+  if (ex.index >= ex.queue.length || ex.hearts <= 0) {
+    endLesson();
+    return;
+  }
+
+  const e = ex.queue[ex.index];
+  const lesson = LESSONS[state.currentLesson];
+  const pct = (ex.index / ex.queue.length) * 100;
+
+  document.getElementById('ex-progress').style.width = pct + '%';
+  document.getElementById('ex-hearts').textContent = ex.hearts;
+
+  // Reset feedback
+  const fp = document.getElementById('feedback-panel');
+  fp.className = 'feedback-panel';
+  const btn = document.getElementById('btn-check');
+  btn.className = 'btn-check';
+  btn.textContent = 'ZKONTROLOVAT';
+  btn.disabled = true;
+  btn.onclick = handleCheck;
+
+  ex.answered = false;
+  ex.selected = null;
+
+  const body = document.getElementById('ex-body');
+  body.innerHTML = '';
+
+  if (e.type === 'mc_it_cs') renderMC(e, lesson, 'it', 'cs', 'Vyber správný překlad 🇨🇿', 'cs');
+  else if (e.type === 'mc_cs_it') renderMC(e, lesson, 'cs', 'it', 'Jak se řekne italsky? 🇮🇹', 'it');
+  else if (e.type === 'wordbank') renderWordBank(e, lesson);
+  else if (e.type === 'type') renderType(e);
+  else if (e.type === 'speak') renderSpeak(e);
+}
+
+function renderMC(e, lesson, showField, ansField, label, targetField) {
+  const body = document.getElementById('ex-body');
+
+  const labelEl = document.createElement('div');
+  labelEl.className = 'ex-type-label';
+  labelEl.textContent = label;
+  body.appendChild(labelEl);
+
+  const emojiEl = document.createElement('span');
+  emojiEl.className = 'ex-emoji';
+  emojiEl.textContent = e.word.e;
+  body.appendChild(emojiEl);
+
+  const qEl = document.createElement('div');
+  qEl.className = 'ex-question';
+  qEl.textContent = e.word[showField];
+  body.appendChild(qEl);
+
+  const hintEl = document.createElement('div');
+  hintEl.className = 'ex-hint';
+  hintEl.textContent = showField === 'it' ? '— italsky' : '— česky';
+  body.appendChild(hintEl);
+
+  const correct = e.word[ansField];
+  const distractors = getDistractors(e.word, lesson, ansField, 3);
+  const options = shuffle([correct, ...distractors]);
+
+  const optContainer = document.createElement('div');
+  optContainer.className = 'mc-options';
+
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'mc-option';
+
+    // find emoji for this option
+    const matchWord = lesson.words.find(w => w[ansField] === opt);
+    const optEmoji = matchWord ? matchWord.e : '•';
+    btn.innerHTML = `<span class="mc-opt-icon">${optEmoji}</span>${opt}`;
+    btn.onclick = () => {
+      if (ex.answered) return;
+      optContainer.querySelectorAll('.mc-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      ex.selected = opt;
+      document.getElementById('btn-check').disabled = false;
+    };
+    optContainer.appendChild(btn);
+  });
+
+  body.appendChild(optContainer);
+
+  // Store check function
+  document.getElementById('btn-check').onclick = () => {
+    if (ex.answered) { next(); return; }
+    checkMC(optContainer, correct, e);
+  };
+}
+
+function checkMC(container, correct, e) {
+  ex.answered = true;
+  ex.totalCount++;
+  const btns = container.querySelectorAll('.mc-option');
+  let isCorrect = false;
+
+  btns.forEach(btn => {
+    btn.disabled = true;
+    const txt = btn.textContent.trim();
+    if (txt.includes(correct)) {
+      btn.classList.add('correct');
+      if (btn.classList.contains('selected')) isCorrect = true;
+    } else if (btn.classList.contains('selected')) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  showFeedback(isCorrect, correct, e);
+  if (isCorrect) ex.correctCount++;
+  else loseHeart();
+}
+
+function renderWordBank(e, lesson) {
+  const body = document.getElementById('ex-body');
+  ex.answerWords = [];
+
+  const label = document.createElement('div');
+  label.className = 'ex-type-label';
+  label.textContent = 'Přeložte větu 🇮🇹';
+  body.appendChild(label);
+
+  const qEl = document.createElement('div');
+  qEl.className = 'ex-question';
+  qEl.textContent = e.word.cs;
+  body.appendChild(qEl);
+
+  const emojiEl = document.createElement('span');
+  emojiEl.className = 'ex-emoji';
+  emojiEl.textContent = e.word.e;
+  body.appendChild(emojiEl);
+
+  // Answer area
+  const answerArea = document.createElement('div');
+  answerArea.className = 'word-bank-area';
+  answerArea.id = 'answer-area';
+  body.appendChild(answerArea);
+
+  // Build bank: correct word split + distractors
+  const correct = e.word.it;
+  const correctWords = correct.split(' ');
+  const distractors = getDistractors(e.word, lesson, 'it', 3).flatMap(d => d.split(' ')).slice(0, 3);
+  const allWords = shuffle([...correctWords, ...distractors]);
+  ex.bankWords = allWords;
+
+  const bankEl = document.createElement('div');
+  bankEl.className = 'word-bank';
+  bankEl.id = 'word-bank';
+
+  allWords.forEach((word, i) => {
+    const chip = createChip(word, i, answerArea, bankEl, correct);
+    bankEl.appendChild(chip);
+  });
+  body.appendChild(bankEl);
+
+  document.getElementById('btn-check').onclick = () => {
+    if (ex.answered) { next(); return; }
+    checkWordBank(correct, e);
+  };
+}
+
+function createChip(word, i, answerArea, bankEl, correct) {
+  const chip = document.createElement('button');
+  chip.className = 'word-chip';
+  chip.textContent = word;
+  chip.dataset.idx = i;
+  chip.onclick = () => {
+    if (ex.answered) return;
+    if (chip.classList.contains('in-answer')) {
+      // remove from answer
+      chip.classList.remove('in-answer');
+      chip.classList.add('word-chip');
+      bankEl.appendChild(chip);
+      ex.answerWords = ex.answerWords.filter(w => w !== chip);
+    } else {
+      // add to answer
+      chip.classList.add('in-answer');
+      answerArea.appendChild(chip);
+      ex.answerWords.push(chip);
+    }
+    const hasAnswer = answerArea.querySelectorAll('.word-chip').length > 0;
+    document.getElementById('btn-check').disabled = !hasAnswer;
+  };
+  return chip;
+}
+
+function checkWordBank(correct, e) {
+  ex.answered = true;
+  ex.totalCount++;
+  const answerArea = document.getElementById('answer-area');
+  const chips = answerArea.querySelectorAll('.word-chip');
+  const userAnswer = Array.from(chips).map(c => c.textContent).join(' ').toLowerCase();
+  const isCorrect = userAnswer === correct.toLowerCase();
+
+  chips.forEach(c => {
+    c.disabled = true;
+    c.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+
+  showFeedback(isCorrect, correct, e);
+  if (isCorrect) ex.correctCount++;
+  else loseHeart();
+}
+
+function renderType(e) {
+  const body = document.getElementById('ex-body');
+
+  const label = document.createElement('div');
+  label.className = 'ex-type-label';
+  label.textContent = 'Napište italsky ⌨️';
+  body.appendChild(label);
+
+  const emojiEl = document.createElement('span');
+  emojiEl.className = 'ex-emoji';
+  emojiEl.textContent = e.word.e;
+  body.appendChild(emojiEl);
+
+  const qEl = document.createElement('div');
+  qEl.className = 'ex-question';
+  qEl.textContent = e.word.cs;
+  body.appendChild(qEl);
+
+  const hintEl = document.createElement('div');
+  hintEl.className = 'ex-hint';
+  hintEl.textContent = `Italsky: ${e.word.it.length} písmen`;
+  body.appendChild(hintEl);
+
+  const input = document.createElement('input');
+  input.className = 'type-input';
+  input.id = 'type-answer';
+  input.placeholder = 'Napište odpověď...';
+  input.autocomplete = 'off';
+  input.oninput = () => {
+    document.getElementById('btn-check').disabled = input.value.trim() === '';
+  };
+  input.onkeydown = (ev) => {
+    if (ev.key === 'Enter' && !document.getElementById('btn-check').disabled) {
+      if (ex.answered) next(); else checkTypeAnswer(e, input);
+    }
+  };
+  body.appendChild(input);
+  setTimeout(() => input.focus(), 100);
+
+  document.getElementById('btn-check').onclick = () => {
+    if (ex.answered) { next(); return; }
+    checkTypeAnswer(e, input);
+  };
+}
+
+function checkTypeAnswer(e, input) {
+  ex.answered = true;
+  ex.totalCount++;
+  input.disabled = true;
+
+  const userVal = input.value.trim().toLowerCase().replace(/[àáâ]/g,'a').replace(/[èéê]/g,'e').replace(/[ìíî]/g,'i').replace(/[òóô]/g,'o').replace(/[ùúû]/g,'u');
+  const correctVal = e.word.it.toLowerCase().replace(/[àáâ]/g,'a').replace(/[èéê]/g,'e').replace(/[ìíî]/g,'i').replace(/[òóô]/g,'o').replace(/[ùúû]/g,'u');
+
+  const isCorrect = userVal === correctVal;
+  input.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  showFeedback(isCorrect, e.word.it, e);
+  if (isCorrect) ex.correctCount++;
+  else loseHeart();
+}
+
+// ══════════════════════════════════════════
+// FEEDBACK
+// ══════════════════════════════════════════
+const CORRECT_MSGS = ["Správně! 🎉","Výborně! ✨","Perfetto! 🌟","Bravo! 🏆","Così è! 💪"];
+const WRONG_MSGS   = ["Nevadí, příště to dáš!","Zkus to znovu!","Správná odpověď:"];
+
+function showFeedback(isCorrect, correctAnswer, e) {
+  const fp = document.getElementById('feedback-panel');
+  const title = document.getElementById('fb-title');
+  const ans = document.getElementById('fb-answer');
+  const btn = document.getElementById('btn-check');
+
+  if (isCorrect) {
+    fp.className = 'feedback-panel correct show';
+    title.textContent = CORRECT_MSGS[Math.floor(Math.random()*CORRECT_MSGS.length)];
+    ans.textContent = '';
+    // bounce body
+    const body = document.getElementById('ex-body');
+    body.classList.add('correct-bounce');
+    setTimeout(() => body.classList.remove('correct-bounce'), 300);
+  } else {
+    fp.className = 'feedback-panel wrong show';
+    title.textContent = WRONG_MSGS[Math.floor(Math.random()*2)];
+    ans.textContent = `Správně: ${e.word.e} ${correctAnswer}`;
+    // shake
+    const body = document.getElementById('ex-body');
+    body.classList.add('shake');
+    setTimeout(() => body.classList.remove('shake'), 400);
+  }
+
+  btn.className = 'btn-check continue-btn';
+  btn.textContent = 'POKRAČOVAT';
+  btn.disabled = false;
+}
+
+function loseHeart() {
+  ex.hearts = Math.max(0, ex.hearts - 1);
+  document.getElementById('ex-hearts').textContent = ex.hearts;
+}
+
+function next() {
+  ex.index++;
+  renderExercise();
+}
+
+function handleCheck() {
+  // fallback – each render overrides btn.onclick
+}
+
+// ══════════════════════════════════════════
+// END LESSON
+// ══════════════════════════════════════════
+function endLesson() {
+  const lesson = LESSONS[state.currentLesson];
+  const acc = ex.totalCount > 0 ? Math.round((ex.correctCount / ex.totalCount) * 100) : 100;
+  const xpEarned = Math.round(10 + (acc / 10));
+
+  state.xp += xpEarned;
+  state.hearts = Math.min(5, ex.hearts + 1); // restore 1 heart
+  state.streak = Math.max(state.streak, 1);
+
+  if (!state.completed.includes(state.currentLesson)) {
+    state.completed.push(state.currentLesson);
+  }
+  saveState();
+
+  // confetti emojis
+  const confettis = ['🎉','🥳','⭐','🎊','✨','🏆','🎈'];
+  document.getElementById('complete-confetti').textContent = confettis[Math.floor(Math.random()*confettis.length)] + confettis[Math.floor(Math.random()*confettis.length)];
+
+  document.getElementById('c-xp').textContent = '+' + xpEarned;
+  document.getElementById('c-acc').textContent = acc + '%';
+  document.getElementById('c-streak').textContent = state.streak;
+  document.getElementById('complete-sub').textContent = acc >= 80 ? 'Skvělá práce! Jsi fakt dobrý/á!' : 'Nevadí, příště to bude lepší!';
+
+  show('complete');
+}
+
+function goHome() {
+  renderHome();
+  show('home');
+}
+
+function confirmClose() {
+  document.getElementById('quit-modal').style.display = 'flex';
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+renderHome();
+show('home');
+</script>
+</body>
+</html>
